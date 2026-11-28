@@ -166,7 +166,7 @@
       window.location.href = "mailto:enquiry@mag5.in?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(lines.join("\n"));
       var note = document.getElementById("enquiry-note");
-      if (note) { note.textContent = "Your mail program should now open with the enquiry filled in. If it does not, write to enquiry@mag5.in or call +91 9115 185 555."; }
+      if (note) { note.textContent = "Your mail program should now open with the enquiry filled in. If it does not, write to enquiry@mag5.in."; }
     });
   }
 })();

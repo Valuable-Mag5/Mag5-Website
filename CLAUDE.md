@@ -33,6 +33,8 @@ Target Pro. Read `README.md` for folders, build and upload.
 - Home page slideshow (owner's photographs, 28 Nov 2026): the installed range is cut below the roof sign, as the
   rule below requires, although the owner's photograph shows it. The owner's target-retriever photograph and the
   small BattleFocus picture were left out (2022 material; too small). Ask before adding either.
+- The company phone number was taken off every page "for now" at the owner's request
+  (28 Nov 2026). Put it back only when the owner asks. The enquiry form still asks the visitor for their phone.
 - Do not invent client names, project counts or figures. Do not describe how hits are detected.
 - Use real photographs before renders. Do not show a soldier's face, the unit designation, or the roof sign of the
   installed range that names the formation.

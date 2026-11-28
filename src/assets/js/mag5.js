@@ -1,0 +1,110 @@
+// MAG5 website: menu, appear-on-scroll, gallery filter and picture viewer, enquiry form.
+(function () {
+  "use strict";
+
+  // ---- menu on a phone
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+  }
+  document.querySelectorAll(".sub-toggle").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sub = b.parentElement.querySelector(".sub");
+      var open = sub.classList.toggle("open");
+      b.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  // ---- appear on scroll
+  var rise = document.querySelectorAll(".rise");
+  if ("IntersectionObserver" in window && rise.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    rise.forEach(function (el) { io.observe(el); });
+  } else {
+    rise.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // ---- gallery filter
+  var filters = document.querySelectorAll(".filters button");
+  filters.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var kind = b.dataset.kind;
+      filters.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      document.querySelectorAll(".shots a").forEach(function (a) {
+        a.hidden = !(kind === "all" || a.dataset.kind === kind);
+      });
+    });
+  });
+
+  // ---- picture viewer
+  var box = document.getElementById("lightbox");
+  if (box && typeof box.showModal === "function") {
+    var img = box.querySelector("img");
+    var cap = box.querySelector("figcaption");
+    var list = [];
+    var at = 0;
+    var show = function (i) {
+      at = (i + list.length) % list.length;
+      var a = list[at];
+      img.src = a.href;
+      img.alt = a.querySelector("img").alt;
+      cap.textContent = img.alt;
+    };
+    document.querySelectorAll(".shots").forEach(function (group) {
+      group.addEventListener("click", function (e) {
+        var a = e.target.closest("a");
+        if (!a) { return; }
+        e.preventDefault();
+        list = Array.prototype.filter.call(group.querySelectorAll("a"), function (x) { return !x.hidden; });
+        show(list.indexOf(a));
+        box.showModal();
+      });
+    });
+    box.querySelector(".prev").addEventListener("click", function () { show(at - 1); });
+    box.querySelector(".next").addEventListener("click", function () { show(at + 1); });
+    box.querySelector(".lightbox-close").addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (e) { if (e.target === box) { box.close(); } });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { show(at - 1); }
+      if (e.key === "ArrowRight") { show(at + 1); }
+    });
+  }
+
+  // ---- enquiry form: the site has no server program, so the form opens the visitor's own mail program
+  var form = document.getElementById("enquiry-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      var lines = [
+        "Name: " + (f.get("name") || ""),
+        "Organisation: " + (f.get("organisation") || ""),
+        "Phone: " + (f.get("phone") || ""),
+        "Email: " + (f.get("email") || ""),
+        "Interested in: " + (f.get("interest") || ""),
+        "",
+        String(f.get("message") || "")
+      ];
+      var subject = "Website enquiry: " + (f.get("interest") || "MAG5");
+      window.location.href = "mailto:enquiry@mag5.in?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      var note = document.getElementById("enquiry-note");
+      if (note) { note.textContent = "Your mail program should now open with the enquiry filled in. If it does not, write to enquiry@mag5.in or call +91 9115 185 555."; }
+    });
+  }
+})();

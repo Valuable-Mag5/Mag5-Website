@@ -1,0 +1,9 @@
+# the built site: made again by "python build.py" (for upload) or "python build.py --preview"
+site/
+
+# Python and editor leftovers
+__pycache__/
+*.pyc
+
+# settings that belong to one PC only
+.claude/settings.local.json

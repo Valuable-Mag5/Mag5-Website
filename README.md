@@ -1,0 +1,87 @@
+# MAG5 website (mag5.in), new version
+
+A static site: seven pages, one stylesheet, one script. No server program and no packages; only Python 3 to build.
+
+## Folders
+
+| Path | What it is |
+|---|---|
+| `src/layout.html` | Header, menu and footer, shared by every page |
+| `src/pages/*.html` | The content of each page. The comment at the top holds the title and description |
+| `src/assets/css/mag5.css` | All styling |
+| `src/assets/js/mag5.js` | Menu, gallery, picture viewer, enquiry form |
+| `build.py` | Puts the pages into the layout and writes `site/` |
+| `site/` | The built site. This folder is what goes on the web server. Never edit it by hand |
+
+## Build
+
+```
+python build.py --preview
+```
+
+Pictures are taken from the live site, so the pages can be looked at on this PC. Then serve `site/`:
+
+```
+python -m http.server 4173 --bind 127.0.0.1 --directory site
+```
+
+and open http://127.0.0.1:4173/
+
+Before upload:
+
+```
+python build.py
+```
+
+Pictures are then addressed as `assets/img/...`, the same paths the present site uses.
+
+## Pictures
+
+The site uses the pictures that are already on mag5.in under `assets/img/`. A picture is written in a page as
+`{{img:Gallery/pic11.jpg}}`. New pictures go into `assets/img/` on the server and are used the same way.
+
+## Logos and pictures from MAG5's own artwork
+
+`src/assets/brand/` holds the MAG5 logo (vector, red and amber, as on the 2024 exhibition stand), the Target Pro
+wordmark, strapline version and sign, the tab picture, and three pictures: the range from outside, the range seen
+through its side and the target retriever. They are written in pages as plain paths,
+`assets/brand/...`, and are uploaded with the site. `tools/make_brand_assets.py` shows how they were made from the
+supplied files.
+
+## Photographs and content from the 2026 brochure
+
+The pages follow `MAG5-Brochure_2026_V4.pdf`: the four systems (MAG5-CSR-50, MAG5-CSR-120, MAG5-CTSR, BattleFocus-6),
+the technical specification, the software, certificates and clientele. `src/assets/photos/` holds the photographs
+taken out of that brochure; `tools/make_photos.py` lists which picture became which file and how it was cut.
+
+Left out on purpose, until MAG5 confirms: the roof sign of the installed range (it names the formation), the
+photograph in which two soldiers' faces are clear, the unit designation, "ISO 12208:2020", and the salesperson's mobile number.
+
+`src/assets/brand/make-in-india-white.png` is the Make in India mark from the brochure's certificates page, turned
+white for the dark site by `tools/make_make_in_india.py`. It is one tile in the certificates lists on the home and About
+pages and a small mark in the footer of every page. `src/assets/brand/startup-india.png` is the #startupindia mark
+from the same brochure page, in its own colours, made by `tools/make_startup_india.py`; it is the tile next to it.
+
+Certification marks, `src/assets/brand/cert-*`: `cert-iso-13485.png` is the badge picture the owner supplied, cut
+out by `tools/make_iso13485.py`. `cert-ul.svg` and `cert-fcc-white.svg` are the public-domain files "UL Mark.svg"
+and "FCC New Logo.svg" from Wikimedia Commons (the FCC one turned white). `cert-iso-9001.svg`, `cert-iso-45001.svg`
+and `cert-cmmi-5.svg` are plain seals written by hand in the same style; replace them with the certifier's own
+marks when MAG5 has those files.
+
+`src/pages-archive/` holds two pages written from the 2022 material (target retriever, training modes). They are
+not built.
+
+## Upload
+
+Upload the contents of `site/` into the web root, over the present site. The present `assets/img/` folder must stay.
+The new stylesheet and script have their own names (`mag5.css`, `mag5.js`) and do not replace the old ones.
+
+These old addresses are kept alive as redirects: `features.html`, `specification.html`, `shootingmodes.html`,
+`schedule.html`, `anil-girkar.html`. The old `blogs.html`, the blog posts and `education.html` are not replaced.
+
+## Not done yet
+
+- The enquiry form opens the visitor's mail program. The present site sends the form through a server program; that
+  has to be connected if the form should send by itself.
+- Blog pages keep the old design.
+- The Google Tag Manager code of the present site is not in the new pages.

@@ -1,4 +1,4 @@
-// MAG5 website: menu, appear-on-scroll, gallery filter and picture viewer, enquiry form.
+// MAG5 website: menu, appear-on-scroll, home page slideshow, gallery filter and picture viewer, enquiry form.
 (function () {
   "use strict";
 
@@ -37,6 +37,68 @@
     rise.forEach(function (el) { io.observe(el); });
   } else {
     rise.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // ---- home page: the pictures at the top change every few seconds
+  var slides = document.querySelectorAll(".hero-slides .hero-bg");
+  var heroIn = document.querySelector(".hero .hero-in");
+  if (slides.length > 1 && heroIn) {
+    var shown = 0;
+    var wanted = 0;
+    var paused = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fetchPicture = function (im) {
+      if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); }
+    };
+    var dots = document.createElement("div");
+    dots.className = "hero-dots";
+    dots.setAttribute("role", "group");
+    dots.setAttribute("aria-label", "Pictures");
+    var buttons = Array.prototype.map.call(slides, function (im, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Picture " + (i + 1) + " of " + slides.length);
+      if (i === 0) { b.setAttribute("aria-current", "true"); }
+      b.addEventListener("click", function () { go(i); restart(); });
+      dots.appendChild(b);
+      return b;
+    });
+    var pause = document.createElement("button");
+    pause.type = "button";
+    pause.className = "hero-pause";
+    var label = function () {
+      pause.textContent = paused ? "▶" : "II";
+      pause.setAttribute("aria-label", paused ? "Let the pictures change" : "Stop the pictures changing");
+    };
+    pause.addEventListener("click", function () { paused = !paused; label(); restart(); });
+    label();
+    dots.appendChild(pause);
+    heroIn.appendChild(dots);
+
+    var go = function (i) {
+      i = (i + slides.length) % slides.length;
+      wanted = i;
+      var im = slides[i];
+      var change = function () {
+        if (wanted !== i || shown === i) { return; }
+        slides[shown].classList.remove("is-on");
+        buttons[shown].removeAttribute("aria-current");
+        im.classList.add("is-on");
+        buttons[i].setAttribute("aria-current", "true");
+        shown = i;
+        fetchPicture(slides[(i + 1) % slides.length]);       // have the next one ready
+      };
+      fetchPicture(im);
+      if (im.complete && im.naturalWidth) { change(); } else { im.addEventListener("load", change, { once: true }); }
+    };
+    var timer = null;
+    var restart = function () {
+      window.clearInterval(timer);
+      if (!paused) {
+        timer = window.setInterval(function () { if (!document.hidden) { go(shown + 1); } }, 3500);   // time each picture stays, in thousandths of a second
+      }
+    };
+    window.addEventListener("load", function () { fetchPicture(slides[1]); });
+    restart();
   }
 
   // ---- gallery filter

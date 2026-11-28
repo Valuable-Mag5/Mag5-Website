@@ -35,6 +35,13 @@ python build.py
 
 Pictures are then addressed as `assets/img/...`, the same paths the present site uses.
 
+## Preview on GitHub Pages
+
+The repository is https://github.com/Valuable-Mag5/Mag5-Website. On every push to `main`,
+`.github/workflows/pages.yml` runs `python build.py --preview` and publishes `site/` to GitHub Pages, as a preview
+that anyone with the link can open. Preview builds carry a "noindex" line so search engines leave them out. This
+does not touch mag5.in.
+
 ## Pictures
 
 The site uses the pictures that are already on mag5.in under `assets/img/`. A picture is written in a page as
@@ -43,7 +50,8 @@ The site uses the pictures that are already on mag5.in under `assets/img/`. A pi
 ## Logos and pictures from MAG5's own artwork
 
 `src/assets/brand/` holds the MAG5 logo (vector, red and amber, as on the 2024 exhibition stand), the Target Pro
-wordmark, strapline version and sign, the tab picture, and three pictures: the range from outside, the range seen
+wordmark, strapline version and sign, the tab picture (the MAG5 letters, `favicon-mag5.svg` and `.png`, made by
+`tools/make_favicon.py`), and three pictures: the range from outside, the range seen
 through its side and the target retriever. They are written in pages as plain paths,
 `assets/brand/...`, and are uploaded with the site. `tools/make_brand_assets.py` shows how they were made from the
 supplied files.
@@ -61,6 +69,11 @@ photograph in which two soldiers' faces are clear, the unit designation, "ISO 12
 white for the dark site by `tools/make_make_in_india.py`. It is one tile in the certificates lists on the home and About
 pages and a small mark in the footer of every page. `src/assets/brand/startup-india.png` is the #startupindia mark
 from the same brochure page, in its own colours, made by `tools/make_startup_india.py`; it is the tile next to it.
+
+The top of the home page is a slideshow of five pictures (`mag5.js`, "home page: the pictures at the top"): the
+firing point, the installed range, the control room, BattleFocus-6 and containers being placed by crane. The three
+new ones, `src/assets/photos/hero-*.jpg`, were cut by `tools/make_hero_slides.py` from photographs the owner sent.
+To add a picture, add one more `<img class="hero-bg" data-src="...">` line in `src/pages/index.html`.
 
 Certification marks, `src/assets/brand/cert-*`: `cert-iso-13485.png` is the badge picture the owner supplied, cut
 out by `tools/make_iso13485.py`. `cert-ul.svg` and `cert-fcc-white.svg` are the public-domain files "UL Mark.svg"

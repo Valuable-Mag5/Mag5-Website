@@ -20,14 +20,19 @@ Target Pro. Read `README.md` for folders, build and upload.
 - Hit detection figure: the site says "± 1 mm" at the owner's request (28 Nov 2026). The brochure still says
   under 5 mm; do not change the site back to match it.
 - Also at the owner's request (28 Nov 2026), not in the brochure: Navi Mumbai Police Headquarters is listed as a
-  deployment (the owner said "3 lane"; no model name was given, so none is written), and the tagline in the hero and the top bar
-  reads "Mobile modular shooting ranges". Page titles and descriptions still say "containerised".
+  deployment (the owner said "3 lane"; no model name was given, so none is written), and the phrase "mobile containerised shooting
+  ranges" reads "mobile modular shooting ranges" everywhere (hero, top bar, footer, home and Ranges page titles,
+  home description and questions). "Containerised" stays where it names the product or the licence (the CSR models,
+  the Defence Industrial Licence, captions) and in the address `containerised-range.html`.
 - Also from the owner (28 Nov 2026), not in the brochure: range lengths 10, 25, 50 and 100 m and 2, 3, 6 and 8
   lanes, shown as two plain lists on the home and Ranges pages. The owner confirmed two further ranges, 50 m with 6 lanes
   and 100 m with 8 lanes; each has a card without a picture. No model name, container size, photograph or other
   detail was given for them: do not write any until the owner supplies it.
 - The Make in India and Startup India marks come from the brochure's certificates page; each is a tile in the
   certificates lists, and the Make in India mark is also small in the footer.
+- Home page slideshow (owner's photographs, 28 Nov 2026): the installed range is cut below the roof sign, as the
+  rule below requires, although the owner's photograph shows it. The owner's target-retriever photograph and the
+  small BattleFocus picture were left out (2022 material; too small). Ask before adding either.
 - Do not invent client names, project counts or figures. Do not describe how hits are detected.
 - Use real photographs before renders. Do not show a soldier's face, the unit designation, or the roof sign of the
   installed range that names the formation.

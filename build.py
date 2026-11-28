@@ -91,6 +91,8 @@ def main() -> None:
             "body_class": meta.get("class", ""),
             "year": str(datetime.date.today().year),
             "v": version,
+            # a preview is not the real site: ask search engines to leave it out
+            "robots": '\n<meta name="robots" content="noindex, nofollow">' if preview else "",
             "content": body,
         }
         for section in ("solutions", "about", "gallery", "contact"):

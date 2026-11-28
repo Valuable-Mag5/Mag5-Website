@@ -140,7 +140,24 @@ address { font-style: normal; }
   background: linear-gradient(90deg, rgba(12, 14, 15, .95) 0%, rgba(12, 14, 15, .74) 36%, rgba(12, 14, 15, .08) 68%),
               linear-gradient(0deg, rgba(12, 14, 15, 1) 0%, rgba(12, 14, 15, 0) 38%);
 }
-.hero-in { padding: clamp(70px, 12vh, 150px) 0 clamp(36px, 6vh, 64px); }
+.hero-in { position: relative; padding: clamp(70px, 12vh, 150px) 0 clamp(36px, 6vh, 64px); }
+/* the pictures of the home page change: one is shown, the others wait see-through behind it */
+.hero-slides .hero-bg { opacity: 0; transition: opacity .7s ease; }
+.hero-slides .hero-bg.is-on { opacity: 1; }
+.home .hero-slides .hero-bg:not(:first-child) { object-position: 62% 50%; }
+.hero-dots { position: absolute; right: 0; bottom: clamp(36px, 6vh, 64px); display: flex; align-items: center; gap: 6px; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .7)); }
+.hero-dots button { width: 34px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.hero-dots button::before { content: ""; width: 100%; height: 3px; background: rgba(255, 255, 255, .45); transition: background .2s; }
+.hero-dots button:hover::before { background: #fff; }
+.hero-dots button[aria-current="true"]::before { background: var(--accent); }
+.hero-dots .hero-pause { width: 28px; margin-left: 8px; color: #fff; font: 700 .7rem/1 var(--body); letter-spacing: .1em; }
+.hero-dots .hero-pause::before { content: none; }
+.hero-dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .hero-dots { position: static; margin-top: 24px; }
+  .home .hero-slides .hero-bg:not(:first-child) { object-position: 50% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-slides .hero-bg { transition: none; } }
 .eyebrow { display: flex; align-items: center; gap: 12px; font: 600 .98rem/1.2 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
 .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--accent); flex: none; }
 .on-paper .eyebrow { color: var(--muted-dark); }

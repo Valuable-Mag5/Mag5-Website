@@ -97,13 +97,7 @@ def target_pro(folder):
     tile[oy:oy + sign.shape[0], ox:ox + sign.shape[1]] = sign
     save("target-pro-sign.png", fit(tile, 512))
     save("target-pro-sign-white.png", fit(white(tile), 512))
-    # the tab picture: the white sign on the dark of the site
-    w = white(tile).astype(np.float32)
-    a = w[:, :, 3:4] / 255
-    dark = np.empty((side, side, 3), np.float32)
-    dark[:] = (15, 14, 12)
-    icon = (w[:, :, :3] * a + dark * (1 - a)).astype(np.uint8)
-    save("favicon.png", fit(icon, 192))
+    # the tab picture is no longer made here: it is the MAG5 letters, see tools/make_favicon.py
 
 
 def mag5(svg_path):

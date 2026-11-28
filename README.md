@@ -71,8 +71,14 @@ pages and a small mark in the footer of every page. `src/assets/brand/startup-in
 from the same brochure page, in its own colours, made by `tools/make_startup_india.py`; it is the tile next to it.
 
 The top of the home page is a slideshow of five pictures (`mag5.js`, "home page: the pictures at the top"): the
-firing point, the installed range, the control room, BattleFocus-6 and containers being placed by crane. The three
-new ones, `src/assets/photos/hero-*.jpg`, were cut by `tools/make_hero_slides.py` from photographs the owner sent.
+firer at the bench, the installed range, the instructor's cabin, BattleFocus-6 and containers being placed by crane.
+
+- `hero-firing-point.jpg`: one frame of the owner's range video, levelled, made by `tools/make_hero_firing_point.py`.
+- `hero-installed.jpg` and `hero-deployment.jpg`: cut by `tools/make_hero_slides.py` from photographs the owner sent.
+- `hero-instructor.jpg`: made by the same tool from the brochure photograph `control-room.jpg`, enlarged, with the
+  faces of the soldiers behind the glass softened. On a wide screen it is shown whole and smaller, in the upper
+  right of the slideshow (`.hero-inset` in `mag5.css`), so that the desk and the instructor are seen.
+
 To add a picture, add one more `<img class="hero-bg" data-src="...">` line in `src/pages/index.html`.
 
 Certification marks, `src/assets/brand/cert-*`: `cert-iso-13485.png` is the badge picture the owner supplied, cut

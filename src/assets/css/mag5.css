@@ -17,7 +17,7 @@
   --body: "Barlow", "Segoe UI", Arial, sans-serif;
   --wrap: 1200px;
   --gut: clamp(16px, 4vw, 40px);
-  --band: clamp(64px, 9vw, 120px);
+  --band: clamp(40px, 5vw, 72px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -157,6 +157,16 @@ address { font-style: normal; }
   .hero-dots { position: static; margin-top: 24px; }
   .home .hero-slides .hero-bg:not(:first-child) { object-position: 50% 50%; }
 }
+/* the instructor's cabin is shown whole and smaller, in the upper right; its left and lower edges fade into the page */
+@media (min-width: 761px) {
+  .home .hero-slides .hero-bg.hero-inset {
+    inset: 0 0 auto auto; width: auto; max-width: 100%; height: 82%; aspect-ratio: 1600 / 1000; object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(0deg, transparent 0, #000 16%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(0deg, transparent 0, #000 16%);
+    mask-composite: intersect;
+  }
+}
 @media (prefers-reduced-motion: reduce) { .hero-slides .hero-bg { transition: none; } }
 .eyebrow { display: flex; align-items: center; gap: 12px; font: 600 .98rem/1.2 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
 .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--accent); flex: none; }
@@ -164,8 +174,8 @@ address { font-style: normal; }
 .on-paper .eyebrow::before { background: var(--text-dark); }
 .hero h1 { font-size: clamp(2.3rem, 5.2vw, 4.3rem); }
 .hero h1 span, .hero h1 em { display: block; white-space: nowrap; }
-.home .hero-bg { object-position: 0% 35%; }
-@media (max-width: 760px) { .home .hero-bg { object-position: 42% 35%; } }
+.home .hero-bg { object-position: 60% 40%; }
+@media (max-width: 760px) { .home .hero-bg { object-position: 56% 40%; } }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero-lead { max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: #d6dad7; margin: 26px 0 34px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -198,11 +208,13 @@ address { font-style: normal; }
 .band-2 { background: var(--ink-2); border-block: 1px solid var(--line); }
 .on-paper { background: var(--paper); color: var(--text-dark); }
 .on-paper p:not(.eyebrow) { color: var(--muted-dark); }
-.head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 40px; margin-bottom: clamp(32px, 5vw, 56px); }
+.head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 40px; margin-bottom: clamp(24px, 3vw, 40px); }
 .head h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); max-width: 18ch; }
 .head > p { grid-column: 1; max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.08rem; }
 .on-paper .head > p { color: var(--muted-dark); }
-@media (max-width: 700px) { .head { grid-template-columns: 1fr; } }
+.head .head-pic { margin: 0; width: clamp(300px, 40vw, 560px); }
+.head .head-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+@media (max-width: 700px) { .head { grid-template-columns: 1fr; } .head .head-pic { width: 100%; } }
 
 /* solution cards */
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); }

@@ -33,6 +33,14 @@ Target Pro. Read `README.md` for folders, build and upload.
 - Home page slideshow (owner's photographs, 28 Nov 2026): the installed range is cut below the roof sign, as the
   rule below requires, although the owner's photograph shows it. The owner's target-retriever photograph and the
   small BattleFocus picture were left out (2022 material; too small). Ask before adding either.
+  The third slide is the instructor at the desk (owner's request, 28 Nov 2026, replacing the empty control room):
+  the brochure photograph `control-room.jpg`, enlarged, with the faces of the two soldiers behind the glass
+  softened, as the rule below requires. It is a little soft; a full-size photograph was asked for. The owner
+  wanted it "zoomed out" to show the instructor's cabin, so on a wide screen it is shown whole in the upper right.
+  The first slide is the firer at the bench seen from behind (owner's request, same day): a frame of the owner's
+  range video in Downloads, chosen because the picture the owner pasted of the same view was small.
+- The targets picture (`terrains.jpg`) stands beside the heading of "The shift" on the home page at the owner's
+  request (28 Nov 2026).
 - The company phone number was taken off every page "for now" at the owner's request
   (28 Nov 2026). Put it back only when the owner asks. The enquiry form still asks the visitor for their phone.
 - Do not invent client names, project counts or figures. Do not describe how hits are detected.

@@ -147,12 +147,16 @@
     });
   }
 
-  // ---- enquiry form: the site has no server program, so the form opens the visitor's own mail program
+  // ---- enquiry form: the site has no server program. With a Web3Forms access key in the form, the enquiry is
+  //      posted to Web3Forms, which emails it on. Without a key, the form opens the visitor's own mail program.
   var form = document.getElementById("enquiry-form");
   if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = new FormData(form);
+    var note = document.getElementById("enquiry-note");
+    var send = form.querySelector("button[type=submit]");
+    var say = function (text, bad) {
+      if (note) { note.textContent = text; note.classList.toggle("bad", Boolean(bad)); }
+    };
+    var byMail = function (f) {
       var lines = [
         "Name: " + (f.get("name") || ""),
         "Organisation: " + (f.get("organisation") || ""),
@@ -165,8 +169,32 @@
       var subject = "Website enquiry: " + (f.get("interest") || "MAG5");
       window.location.href = "mailto:enquiry@mag5.in?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(lines.join("\n"));
-      var note = document.getElementById("enquiry-note");
-      if (note) { note.textContent = "Your mail program should now open with the enquiry filled in. If it does not, write to enquiry@mag5.in."; }
+      say("Your mail program should now open with the enquiry filled in. If it does not, write to enquiry@mag5.in.");
+    };
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      if (!f.get("access_key") || !window.fetch) { byMail(f); return; }
+      var data = {};
+      f.forEach(function (value, key) { data[key] = value; });
+      data.subject = "Website enquiry: " + (f.get("interest") || "MAG5");
+      if (send) { send.disabled = true; }
+      say("Sending your enquiry…");
+      window.fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (answer) {
+        return answer.json();
+      }).then(function (result) {
+        if (!result.success) { throw new Error(result.message || "not accepted"); }
+        form.reset();
+        say("Thank you. Your enquiry has been sent, and we will write back to you.");
+      }).catch(function () {
+        say("The enquiry could not be sent. Please write to enquiry@mag5.in.", true);
+      }).then(function () {
+        if (send) { send.disabled = false; }
+      });
     });
   }
 })();

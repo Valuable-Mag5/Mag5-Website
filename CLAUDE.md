@@ -52,6 +52,10 @@ Target Pro. Read `README.md` for folders, build and upload.
 
 ## Open
 
-- The enquiry form opens the visitor's mail program; the live site's form goes through a server program not seen.
+- The enquiry form posts to Web3Forms (the same service as the Edubeam website), set up by the owner on 28 Nov 2026.
+  The access key is in `src/pages/contact.html`; it is meant to be public. Web3Forms emails each enquiry to the
+  mailbox chosen in the owner's Web3Forms account, which is also where that mailbox and the allowed website are
+  changed. If the key is taken out, the form opens the visitor's mail program instead. The live site's own form
+  goes through a server program not seen.
 - Blog pages and Google Tag Manager of the live site are not carried over.
 - Nothing has been uploaded. Upload only when the owner asks.

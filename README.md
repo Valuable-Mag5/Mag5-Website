@@ -94,7 +94,16 @@ These old addresses are kept alive as redirects: `features.html`, `specification
 
 ## Not done yet
 
-- The enquiry form opens the visitor's mail program. The present site sends the form through a server program; that
-  has to be connected if the form should send by itself.
 - Blog pages keep the old design.
 - The Google Tag Manager code of the present site is not in the new pages.
+
+## Enquiry form
+
+The form on the Contact page posts to [Web3Forms](https://web3forms.com) (`https://api.web3forms.com/submit`), which
+emails the enquiry on. There is no server program of our own.
+
+- The access key is the hidden `access_key` field in `src/pages/contact.html`. It is meant to be public.
+- The mailbox that receives the enquiries, and the website the form is allowed on, are set in the Web3Forms
+  account that owns the key, not in this folder. The free plan allows 250 enquiries a month.
+- The sending, thank-you and failure messages are in `src/assets/js/mag5.js`.
+- With an empty key the form opens the visitor's own mail program instead.

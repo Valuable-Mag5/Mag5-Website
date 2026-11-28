@@ -24,6 +24,11 @@ nav: contact
       </ul>
     </div>
     <form class="form rise" id="enquiry-form">
+      <!-- Web3Forms: the enquiry is posted to api.web3forms.com and emailed to the mailbox the key belongs to.
+           While the key is empty the form opens the visitor's own mail program instead. -->
+      <input type="hidden" name="access_key" value="8ce9ec8e-c3ec-430d-85a5-ce88d4107d64">
+      <input type="hidden" name="from_name" value="MAG5 Website">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Name<input name="name" type="text" autocomplete="name" required></label>
       <label>Organisation or unit<input name="organisation" type="text" autocomplete="organization"></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
@@ -45,7 +50,7 @@ nav: contact
       <div class="full">
         <button class="btn btn-accent" type="submit">Send enquiry</button>
       </div>
-      <small class="full" id="enquiry-note" role="status">The enquiry opens in your own mail program, addressed to enquiry@mag5.in.</small>
+      <small class="full" id="enquiry-note" role="status">Your enquiry is sent to MAG5 by email. You can also write to enquiry@mag5.in.</small>
     </form>
   </div>
 </section>

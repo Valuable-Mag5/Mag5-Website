@@ -75,8 +75,9 @@ Target Pro. Read `README.md` for folders, build and upload.
   target retrieval carriers on overhead rails (`target-retrieval.jpg`, also on the home page), two videos
   (`src/assets/video/target-popup.mp4`, cut to start after its opening title, which named how hits are sensed;
   `target-retrieval.mp4`; both without sound) and a product catalogue PDF, saying "use image from the PDF which
-  match with our product". From the catalogue: `target-turning.jpg`, `target-moving.jpg`, `target-control.jpg`,
-  cut from its pages 16, 2 and 13 and set on white. The catalogue is another maker's (Shandong Lanjian Intelligent
+  match with our product". From the catalogue: `target-turning.jpg` and `target-moving.jpg`, cut
+  from its pages 16 and 2 and set on white (a third, the control case of its page 13, was taken out again: see
+  below). The catalogue is another maker's (Shandong Lanjian Intelligent
   Equipment Technology Co., Ltd., named on its page 18), and the photograph shows a maker's label on a carrier at
   the right edge. Asked who makes the target systems, the owner answered "Made by MAG5" (15 Dec 2026), so the
   page says MAG5 builds them and "Made in India", and the home page answer "What does MAG5 make?" lists them. The
@@ -91,6 +92,16 @@ Target Pro. Read `README.md` for folders, build and upload.
   are plain red. The pop-up video still carries the maker's two English captions ("Side View Demonstration",
   "Varied usage states of the product from different angles"). If new pictures of these products are added, check
   them enlarged for lettering first.
+- Target slideshow and control section (owner, 15 Dec 2026). The owner asked for "a slid show of all the targets
+  type so people will understand we have all", on the home page section and "inside page also": the four kinds
+  (pop-up, turning, moving, retrieval) change every 3.5 seconds in the home page's Moving target systems section
+  and at the top of the Moving targets page (`.slideshow` in the pages, the style sheet and `mag5.js`).
+  `target-popup.jpg` is a frame of the pop-up video cut so that neither caption is in it. The owner also said
+  "Remove the box monitoring system use our application images of instructor application": the catalogue's
+  control case is off the site and its file deleted; the control section shows `instructor-desk.jpg` and
+  `software-program.jpg` (the "Add New Program" screen, which has settings for pop-up, rotating and moving
+  targets). `software-reports.jpg` was not used there because its sample score card names a unit. Do not bring
+  the control case back.
 - The company phone number was taken off every page "for now" at the owner's request
   (28 Nov 2026). Put it back only when the owner asks. The enquiry form still asks the visitor for their phone.
 - Do not invent client names, project counts or figures. Do not describe how hits are detected.

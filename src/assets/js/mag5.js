@@ -1,4 +1,5 @@
-// MAG5 website: menu, appear-on-scroll, home page slideshow, gallery filter and picture viewer, enquiry form.
+// MAG5 website: menu, appear-on-scroll, home page slideshow, target slideshow, gallery filter and picture viewer,
+// enquiry form.
 (function () {
   "use strict";
 
@@ -100,6 +101,56 @@
     window.addEventListener("load", function () { fetchPicture(slides[1]); });
     restart();
   }
+
+  // ---- the kinds of target, one after another (home page and the top of the Moving targets page)
+  document.querySelectorAll(".slideshow").forEach(function (show) {
+    var items = show.querySelectorAll(".slide");
+    if (items.length < 2) { return; }
+    var now = 0;
+    var stopped = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var clock = null;
+    var bar = document.createElement("div");
+    bar.className = "slide-bar";
+    var marks = Array.prototype.map.call(items, function (item, i) {
+      var name = item.querySelector("figcaption b");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Show: " + (name ? name.textContent : "picture " + (i + 1)));
+      if (i === 0) { b.setAttribute("aria-current", "true"); }
+      b.addEventListener("click", function () { to(i); wind(); });
+      bar.appendChild(b);
+      return b;
+    });
+    var stop = document.createElement("button");
+    stop.type = "button";
+    stop.className = "slide-pause";
+    var name = function () {
+      stop.textContent = stopped ? "▶" : "II";
+      stop.setAttribute("aria-label", stopped ? "Let the pictures change" : "Stop the pictures changing");
+    };
+    var to = function (i) {
+      i = (i + items.length) % items.length;
+      if (i === now) { return; }
+      items[now].classList.remove("is-on");
+      marks[now].removeAttribute("aria-current");
+      items[i].classList.add("is-on");
+      marks[i].setAttribute("aria-current", "true");
+      now = i;
+    };
+    var wind = function () {
+      window.clearInterval(clock);
+      if (!stopped) {
+        clock = window.setInterval(function () { if (!document.hidden) { to(now + 1); } }, 3500);   // time each picture stays, in thousandths of a second
+      }
+    };
+    stop.addEventListener("click", function () { stopped = !stopped; name(); wind(); });
+    name();
+    bar.appendChild(stop);
+    show.appendChild(bar);
+    // the pictures behind the first are fetched at once, so that none appears half loaded
+    Array.prototype.forEach.call(show.querySelectorAll("img[loading=lazy]"), function (im, i) { if (i > 0) { im.loading = "eager"; } });
+    wind();
+  });
 
   // ---- gallery filter
   var filters = document.querySelectorAll(".filters button");

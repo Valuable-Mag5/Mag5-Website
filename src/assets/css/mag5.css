@@ -425,16 +425,38 @@ address { font-style: normal; }
 .card .tag { font: 600 .76rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
 
 /* conventional range against the MAG5 range */
-.shift { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.shift-col { background: var(--ink-2); padding: clamp(22px, 3vw, 38px); }
-.shift-col.ours { background: var(--ink); border-top: 3px solid var(--accent); }
-.shift-col h3 { font-size: 1.3rem; color: var(--muted); margin-bottom: 14px; }
-.shift-col.ours h3 { color: var(--text); }
-.shift-col li { padding: 16px 0; border-top: 1px solid var(--line); }
-.shift-col b { display: block; font: 600 1.1rem/1.3 var(--head); }
-.shift-col:not(.ours) b { color: var(--muted); }
-.shift-col span { color: var(--muted); font-size: .98rem; }
-@media (max-width: 760px) { .shift { grid-template-columns: 1fr; } }
+/* one row for each point: its icon and name, the conventional range with a cross, the MAG5 range with a tick */
+.shift { --pad: clamp(16px, 2.2vw, 28px); border: 1px solid var(--line); background: var(--ink); }
+.shift-head, .shift-row { display: grid; grid-template-columns: minmax(170px, .5fr) 1fr 1fr; }
+.shift-head span { padding: 16px var(--pad); font: 600 1.15rem/1.3 var(--head); }
+.shift-head .them { background: var(--ink-2); color: var(--muted); border-left: 1px solid var(--line); }
+.shift-head .ours { background: #12283d; color: #fff; box-shadow: inset 0 3px 0 var(--accent); }
+.shift-row { border-top: 1px solid var(--line); }
+.shift-topic { display: flex; align-items: center; gap: 14px; padding: 18px var(--pad); font-size: 1.08rem; }
+.shift-topic svg { flex: none; width: 48px; height: 48px; padding: 11px; border-radius: 50%; background: var(--paper); color: var(--mark); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.shift-cell { position: relative; margin: 0; padding: 18px var(--pad) 18px calc(var(--pad) + 32px); border-left: 1px solid var(--line); }
+.shift-cell.them { background: var(--ink-2); }
+.shift-cell.ours { background: rgba(26, 74, 120, .05); }
+.shift-cell b { display: block; font: 600 1.1rem/1.3 var(--head); }
+.shift-cell.them b { color: var(--muted); }
+.shift-cell span { color: var(--muted); font-size: .98rem; }
+.shift-cell .who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shift-cell::before, .shift-cell.them::after { content: ""; position: absolute; }
+.shift-cell.ours::before { left: var(--pad); top: 23px; width: 15px; height: 8px; border-left: 3px solid var(--mark); border-bottom: 3px solid var(--mark); transform: rotate(-45deg); }
+.shift-cell.them::before, .shift-cell.them::after { left: calc(var(--pad) + 7px); top: 20px; width: 2px; height: 18px; background: #97a2ad; transform: rotate(45deg); }
+.shift-cell.them::after { transform: rotate(-45deg); }
+/* on a phone each point is a block: icon and name, then the two ranges under each other, each with its name */
+@media (max-width: 760px) {
+  .shift-head { display: none; }
+  .shift-row { grid-template-columns: 1fr; }
+  .shift-row:first-of-type { border-top: 0; }
+  .shift-topic { padding: 14px var(--pad); background: var(--paper); }
+  .shift-topic svg { width: 42px; height: 42px; padding: 9px; background: var(--ink); }
+  .shift-cell { border-left: 0; border-top: 1px solid var(--line); padding-top: 14px; padding-bottom: 14px; }
+  .shift-cell .who { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; margin-bottom: 4px; font: 600 .72rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
+  .shift-cell.ours::before { top: 39px; }
+  .shift-cell.them::before, .shift-cell.them::after { top: 36px; }
+}
 
 /* figures of a system */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 24px 0 8px; }
@@ -555,7 +577,62 @@ section[id] { scroll-margin-top: 110px; }
   .media-row { grid-template-columns: 1fr; }
   .media-row video { max-width: 300px; margin-inline: auto; }
 }
-.faq p a { color: var(--mark); }
+.faq p a, .photo-card p a { color: var(--mark); }
+/* the Ranges menu has ten entries: on a low screen it scrolls inside itself instead of running off the bottom */
+@media (min-width: 941px) { .sub { max-height: calc(100vh - 130px); overflow-y: auto; } .sub a { padding: 8px 14px; } }
+
+/* ---------- movement under the pointer (owner's document, 15 Dec 2026) ----------
+   Only where there is a pointer that can hover, and only for a visitor who has not asked for less motion.
+   Nothing here changes how a page is laid out: take the whole block out and the site looks as before. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* buttons and links */
+  .btn { transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(6, 14, 24, .22); }
+  .nav > ul > li > a, .jump a { transition: color .2s, border-color .2s; }
+  .sub a { transition: background .2s, padding-left .2s, box-shadow .2s; }
+  .sub a:hover { padding-left: 22px; box-shadow: inset 3px 0 0 var(--accent); }
+  .site-footer li a { display: inline-block; transition: transform .2s, color .2s; }
+  .site-footer li a:hover { transform: translateX(4px); }
+  .filters button { transition: background .2s, border-color .2s, color .2s, transform .2s; }
+  .filters button:hover { transform: translateY(-2px); }
+  /* cards and boxes lift */
+  .card, .photo-card, .cell, .deploy-item, .options li, .stats li { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, background .25s, color .25s; }
+  .photo-card, .cell, .deploy-item, .stats li { position: relative; }
+  .card:hover, .photo-card:hover, .cell:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(15, 32, 50, .16); z-index: 2; }
+  .deploy-item:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(6, 14, 24, .3); z-index: 2; }
+  .stats li:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15, 32, 50, .14); z-index: 1; }
+  .options li:hover { transform: translateY(-3px); background: var(--btn-bg); color: var(--btn-fg); }
+  .card:hover .card-pic img { transform: scale(1.07); }
+  .card-fig b { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover .card-fig b { transform: scale(1.1); }
+  .cell h3, .photo-card h3 { transition: color .25s; }
+  .cell:hover h3, .photo-card:hover h3 { color: var(--mark); }
+  .certs li { transition: border-color .25s, background .25s; }
+  .certs li:hover { background: var(--ink-2); }
+  /* pictures come a little closer */
+  .pic { overflow: hidden; }
+  .pic img, .slideshow .slide img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .pic:not(.cut):hover img, .slideshow .frame:hover .slide.is-on img { transform: scale(1.05); }
+  .tile:hover img { transform: scale(1.08); }
+  .tile h3, .tile p { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .tile:hover h3, .tile:hover p { transform: translateY(-8px); }
+  .shots a:hover img { transform: scale(1.07); }
+  /* lists and tables */
+  .ticks li, .spec tr, .shift-cell { transition: background .25s; }
+  .ticks li:hover, .spec tr:hover { background: rgba(127, 150, 175, .1); }
+  .ticks li::before { transition: transform .25s; }
+  .ticks li:hover::before { transform: rotate(-45deg) scale(1.3); }
+  .steps li::after { transition: transform .3s; }
+  .steps li:hover::after { transform: rotate(45deg) scale(1.3); }
+  .faq summary::after { transition: transform .25s; }
+  .faq summary:hover::after { transform: rotate(90deg); }
+  .facts b { transition: color .25s; }
+  .facts li:hover b { color: var(--mark); }
+  /* The shift: the icon of the row under the pointer fills in */
+  .shift-topic svg { transition: background .25s, color .25s, transform .25s; }
+  .shift-row:hover .shift-topic svg { background: #12283d; color: #fff; transform: scale(1.08); }
+  .shift-row:hover .shift-cell.ours { background: rgba(26, 74, 120, .12); }
+}
 
 /* appear on scroll: only when the script runs and the visitor has not asked for less motion */
 @media (prefers-reduced-motion: no-preference) {

@@ -57,8 +57,8 @@ Target Pro. Read `README.md` for folders, build and upload.
   wanted it "zoomed out" to show the instructor's cabin, so on a wide screen it is shown whole in the upper right.
   The first slide is the firer at the bench seen from behind (owner's request, same day): a frame of the owner's
   range video in Downloads, chosen because the picture the owner pasted of the same view was small.
-- The targets picture (`terrains.jpg`) stands beside the heading of "The shift" on the home page at the owner's
-  request (28 Nov 2026).
+- The targets picture (`terrains.jpg`) stood beside the heading of "The shift" on the home page at the owner's
+  request (28 Nov 2026); the owner's document of 15 Dec 2026 took it out again (see below). Do not put it back.
 - How a range is built (owner, 15 Dec 2026): the ranges are now modular; all fabrication is done at the factory and
   assembly and erection are done at the site. The four steps on the home and Ranges pages say this (factory
   fabrication, transport, assembly and erection, operational training). Other lines still describe a range that
@@ -102,6 +102,23 @@ Target Pro. Read `README.md` for folders, build and upload.
   `software-program.jpg` (the "Add New Program" screen, which has settings for pop-up, rotating and moving
   targets). `software-reports.jpg` was not used there because its sample score card names a unit. Do not bring
   the control case back.
+- Owner's document "Mag5 Web Implementations_V1.docx" (15 Dec 2026), five points, all done:
+  1. "The shift" on the home page: the targets picture is out, and the two lists became one table of four rows
+     (Time, Location, Safety, Upkeep), each with a drawn icon, the conventional range with a cross and the MAG5
+     range with a tick. The words of the eight points are unchanged; the four row names were added here.
+  2. "CTSR- Containerised Tunnel based Shooting Range remove tube base word": every "tube", "tubular" and
+     "ballistic tubes" on the site now reads "tunnel", "tunnel-based", "ballistic tunnels", and the full form is
+     written "Containerised tunnel-based shooting range". The name stays "CTR" as the owner asked earlier the same
+     day; the owner was asked whether the document meant the name to be "CTSR" again. Do not write "tube" or
+     "tubular" for this range.
+  3. Target Pro page: the heading "The targets your force already uses" reads "Targets used by the defence
+     forces" (the document: "Use wording respectively like Targets used by Defiance Forces").
+  4. "add animating hover effcts": cards, tiles, pictures, menu entries, lists and buttons move a little under the
+     pointer (one block at the end of `mag5.css`); nothing moves for a visitor who has asked for reduced motion,
+     and nothing on a touch screen.
+  5. "In Ranges add 1 additional Proiduct Bullet Trap": new page `src/pages/bullet-trap.html`, linked from the
+     menu, footer, Ranges page links, Inside the range and the enquiry list. It says only what the brochure says
+     about the trap; no sizes, calibres or capacity were given, so none are written.
 - The company phone number was taken off every page "for now" at the owner's request
   (28 Nov 2026). Put it back only when the owner asks. The enquiry form still asks the visitor for their phone.
 - Do not invent client names, project counts or figures. Do not describe how hits are detected.

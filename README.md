@@ -1,6 +1,6 @@
 # MAG5 website (mag5.in), new version
 
-A static site: eight pages, one stylesheet, one script. No server program and no packages; only Python 3 to build.
+A static site: nine pages, one stylesheet, one script. No server program and no packages; only Python 3 to build.
 
 ## Folders
 

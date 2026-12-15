@@ -132,7 +132,8 @@ def pictures(folder):
                 return os.path.join(root, name)
         raise SystemExit(name + " not found under " + folder)
 
-    save("range-exterior.jpg", load(find("ARM_D.png"), cv2.IMREAD_COLOR), 88)
+    # range-exterior.jpg (ARM_D.png, the range in a desert with an aircraft) is no longer made: the owner had it
+    # taken out of the gallery on 15 Dec 2026.
     page = load(find("80.png"), cv2.IMREAD_COLOR)                 # brochure: target retrieval system
     save("target-retriever.jpg", fit(page[190:3100, 190:4140], 1600))
     page = load(find("20.png"), cv2.IMREAD_COLOR)                 # brochure cover: the range seen through its side

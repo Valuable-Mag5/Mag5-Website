@@ -108,7 +108,9 @@ Target Pro. Read `README.md` for folders, build and upload.
 - Use real photographs before renders. Do not show a soldier's face, the unit designation, or the roof sign of the
   installed range that names the formation.
 - Removed at the owner's request, do not bring back: exhibition pictures, visit pictures with uniformed officers,
-  the founder section and portrait.
+  the founder section and portrait. Also, from the gallery only (15 Dec 2026): the design view of the tubular
+  range (`ctsr.jpg`, which stays on the home and Ranges pages) and the design view of the range in a desert with
+  an aircraft (`assets/brand/range-exterior.jpg`, deleted).
 - Not on the site until the owner confirms: "ISO 12208:2020", the salesperson's mobile number.
 - "ISO 13485:2016" and "CMMI Maturity Level 5" are on the site: the owner showed both certificates on 28 Nov 2026.
   Certification marks in the tiles (owner's decision, 28 Nov 2026, who accepted logos from the internet):

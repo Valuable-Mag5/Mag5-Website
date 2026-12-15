@@ -1,6 +1,6 @@
 # MAG5 website (mag5.in), new version
 
-A static site: seven pages, one stylesheet, one script. No server program and no packages; only Python 3 to build.
+A static site: eight pages, one stylesheet, one script. No server program and no packages; only Python 3 to build.
 
 ## Folders
 
@@ -62,8 +62,12 @@ The pages follow `MAG5-Brochure_2026_V4.pdf`: the four systems (MAG5-CSR-50, MAG
 the technical specification, the software, certificates and clientele. `src/assets/photos/` holds the photographs
 taken out of that brochure; `tools/make_photos.py` lists which picture became which file and how it was cut.
 The site no longer uses the names MAG5-CSR-50 and MAG5-CSR-120: the live-fire ranges are named by length (10, 25,
-50 and 100 m) with a choice of 2, 3, 6 or 8 lanes. `CLAUDE.md` has the owner's decisions that differ from the
+50 and 100 m) with a choice of 2, 3, 6 or 8 lanes, and MAG5-CTSR is written "CTR". `CLAUDE.md` has the owner's decisions that differ from the
 brochure.
+
+The Moving targets page (`src/pages/moving-target-system.html`) is not from the brochure. Its pictures are the
+`target-*.jpg` files in `src/assets/photos/` and its two videos are in `src/assets/video/`; `CLAUDE.md` says where
+each came from and what has still to be confirmed before the page goes public.
 
 Left out on purpose, until MAG5 confirms: the roof sign of the installed range (it names the formation), the
 photograph in which two soldiers' faces are clear, the unit designation, "ISO 12208:2020", and the salesperson's mobile number.

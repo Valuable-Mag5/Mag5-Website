@@ -62,7 +62,7 @@ The pages follow `MAG5-Brochure_2026_V4.pdf`: the four systems (MAG5-CSR-50, MAG
 the technical specification, the software, certificates and clientele. `src/assets/photos/` holds the photographs
 taken out of that brochure; `tools/make_photos.py` lists which picture became which file and how it was cut.
 The site no longer uses the names MAG5-CSR-50 and MAG5-CSR-120: the live-fire ranges are named by length (10, 25,
-50 and 100 m) with a choice of 2, 3, 6 or 8 lanes, and MAG5-CTSR is written "CTR". `CLAUDE.md` has the owner's decisions that differ from the
+50 and 100 m) with a choice of 2, 3, 6 or 8 lanes, and MAG5-CTSR is written "CTSR", the containerised tunnel-based shooting range. `CLAUDE.md` has the owner's decisions that differ from the
 brochure.
 
 The Moving targets page (`src/pages/moving-target-system.html`) is not from the brochure. Its pictures are the

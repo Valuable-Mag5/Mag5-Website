@@ -31,8 +31,10 @@ Target Pro. Read `README.md` for folders, build and upload.
   any more; the owner found "120" misleading (it is container feet, not metres). The live-fire ranges are named by
   length: 10 m, 25 m, 50 m and 100 m range, in the menu, footer, cards, Ranges page, enquiry list and specification
   table. Lanes are a choice of 2, 3, 6 or 8 for any length, not fixed per length. Container sizes (40+10 ft, 120 ft)
-  are no longer written for them. The tubular range, MAG5-CTSR in the brochure, is written "CTR" everywhere at the
-  owner's request (15 Dec 2026); BattleFocus-6 keeps its name. Do not bring the CSR or CTSR names back. The picture
+  are no longer written for them. The tunnel-based range, MAG5-CTSR in the brochure, is written "CTSR" everywhere, without
+  "MAG5-" (owner, 15 Dec 2026: first asked for "CTR", then the same evening, after the document below, answered
+  "yes CTSR"). Its full form is "Containerised tunnel-based shooting range". BattleFocus-6 keeps its name. Do not
+  bring the CSR names back, and do not write "CTR". The picture
   files `csr-120.jpg` and `ctsr.jpg` and the address `#ctsr` on the Ranges page keep their names.
 - Hit detection figure: the site says "± 1 mm" at the owner's request (28 Nov 2026). The brochure still says
   under 5 mm; do not change the site back to match it.
@@ -108,9 +110,8 @@ Target Pro. Read `README.md` for folders, build and upload.
      range with a tick. The words of the eight points are unchanged; the four row names were added here.
   2. "CTSR- Containerised Tunnel based Shooting Range remove tube base word": every "tube", "tubular" and
      "ballistic tubes" on the site now reads "tunnel", "tunnel-based", "ballistic tunnels", and the full form is
-     written "Containerised tunnel-based shooting range". The name stays "CTR" as the owner asked earlier the same
-     day; the owner was asked whether the document meant the name to be "CTSR" again. Do not write "tube" or
-     "tubular" for this range.
+     written "Containerised tunnel-based shooting range". Asked whether the document meant the name to be "CTSR" again, the owner
+     answered "yes CTSR", so the name is CTSR on every page. Do not write "tube" or "tubular" for this range.
   3. Target Pro page: the heading "The targets your force already uses" reads "Targets used by the defence
      forces" (the document: "Use wording respectively like Targets used by Defiance Forces").
   4. "add animating hover effcts": cards, tiles, pictures, menu entries, lists and buttons move a little under the

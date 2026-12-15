@@ -61,12 +61,15 @@ supplied files.
 The pages follow `MAG5-Brochure_2026_V4.pdf`: the four systems (MAG5-CSR-50, MAG5-CSR-120, MAG5-CTSR, BattleFocus-6),
 the technical specification, the software, certificates and clientele. `src/assets/photos/` holds the photographs
 taken out of that brochure; `tools/make_photos.py` lists which picture became which file and how it was cut.
+The site no longer uses the names MAG5-CSR-50 and MAG5-CSR-120: the live-fire ranges are named by length (10, 25,
+50 and 100 m) with a choice of 2, 3, 6 or 8 lanes. `CLAUDE.md` has the owner's decisions that differ from the
+brochure.
 
 Left out on purpose, until MAG5 confirms: the roof sign of the installed range (it names the formation), the
 photograph in which two soldiers' faces are clear, the unit designation, "ISO 12208:2020", and the salesperson's mobile number.
 
 `src/assets/brand/make-in-india-white.png` is the Make in India mark from the brochure's certificates page, turned
-white for the dark site by `tools/make_make_in_india.py`. It is one tile in the certificates lists on the home and About
+white for the navy tiles by `tools/make_make_in_india.py`. It is one tile in the certificates lists on the home and About
 pages and a small mark in the footer of every page. `src/assets/brand/startup-india.png` is the #startupindia mark
 from the same brochure page, in its own colours, made by `tools/make_startup_india.py`; it is the tile next to it.
 

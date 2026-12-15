@@ -11,12 +11,28 @@ Target Pro. Read `README.md` for folders, build and upload.
 - Scripts that contain backslashes must be written with the Write or Edit tool, not a shell heredoc.
 - After a change, check the pages at phone and desktop width: no sideways scrolling, no missing pictures.
 
+## Look
+
+- Owner, 15 Dec 2026: the first look (near-black pages, lemon yellow, tall all-capitals headings, yellow corner
+  brackets on pictures) was "game type" and not right for a defence company. The site is now white pages with deep
+  navy for the header, hero, closing band and footer, and one gold used only for the main button on navy, thin
+  rules and the "Deployed" badge. Headings are Barlow in sentence case; only the small labels are in capitals.
+  Do not bring back the black-and-yellow look, Barlow Condensed or all-capitals headings.
+- The colours are set once at the top of `src/assets/css/mag5.css`: the names give light values on the page and
+  navy values inside the navy parts. The certificate tiles stay navy because several of the marks are white.
+
 ## Content rules
 
 - The source of truth for products and claims is `MAG5-Brochure_2026_V4.pdf` (in the owner's Downloads folder):
   MAG5-CSR-50, MAG5-CSR-120, MAG5-CTSR, BattleFocus-6, projected targets to 300 m, hit detection under 5 mm (tested),
   Defence Industrial Licence, two patents, deployed with the Indian Army (Jammu & Kashmir) and the Mauritius
   Police Force.
+- Range names (owner, 15 Dec 2026): the site does not use the brochure's model names MAG5-CSR-50 and MAG5-CSR-120
+  any more; the owner found "120" misleading (it is container feet, not metres). The live-fire ranges are named by
+  length: 10 m, 25 m, 50 m and 100 m range, in the menu, footer, cards, Ranges page, enquiry list and specification
+  table. Lanes are a choice of 2, 3, 6 or 8 for any length, not fixed per length. Container sizes (40+10 ft, 120 ft)
+  are no longer written for them. MAG5-CTSR (the tubular range, which the owner calls "CTR") and BattleFocus-6 keep
+  their names. Do not bring the CSR names back. The picture file `csr-120.jpg` keeps its file name.
 - Hit detection figure: the site says "± 1 mm" at the owner's request (28 Nov 2026). The brochure still says
   under 5 mm; do not change the site back to match it.
 - Also at the owner's request (28 Nov 2026), not in the brochure: Navi Mumbai Police Headquarters is listed as a
@@ -25,8 +41,9 @@ Target Pro. Read `README.md` for folders, build and upload.
   home description and questions). "Containerised" stays where it names the product or the licence (the CSR models,
   the Defence Industrial Licence, captions) and in the address `containerised-range.html`.
 - Also from the owner (28 Nov 2026), not in the brochure: range lengths 10, 25, 50 and 100 m and 2, 3, 6 and 8
-  lanes, shown as two plain lists on the home and Ranges pages. The owner confirmed two further ranges, 50 m with 6 lanes
-  and 100 m with 8 lanes; each has a card without a picture. No model name, container size, photograph or other
+  lanes, shown as two plain lists on the home and Ranges pages. The 50 m and 100 m ranges each have a card without a
+  picture (first given as 50 m with 6 lanes and 100 m with 8 lanes; on 15 Dec 2026 the owner said any length can
+  have any of the lane counts, so the cards no longer fix the lanes). No model name, container size, photograph or other
   detail was given for them: do not write any until the owner supplies it.
 - The Make in India and Startup India marks come from the brochure's certificates page; each is a tile in the
   certificates lists, and the Make in India mark is also small in the footer.
@@ -41,6 +58,11 @@ Target Pro. Read `README.md` for folders, build and upload.
   range video in Downloads, chosen because the picture the owner pasted of the same view was small.
 - The targets picture (`terrains.jpg`) stands beside the heading of "The shift" on the home page at the owner's
   request (28 Nov 2026).
+- How a range is built (owner, 15 Dec 2026): the ranges are now modular; all fabrication is done at the factory and
+  assembly and erection are done at the site. The four steps on the home and Ranges pages say this (factory
+  fabrication, transport, assembly and erection, operational training). Other lines still describe a range that
+  arrives as a finished ISO container ("travels as a standard ISO container", "shipped ready to run", "a place to
+  stand the container"); the owner was asked whether to change them.
 - The company phone number was taken off every page "for now" at the owner's request
   (28 Nov 2026). Put it back only when the owner asks. The enquiry form still asks the visitor for their phone.
 - Do not invent client names, project counts or figures. Do not describe how hits are detected.

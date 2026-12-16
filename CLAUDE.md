@@ -21,6 +21,12 @@ Target Pro. Read `README.md` for folders, build and upload.
 - The colours are set once at the top of `src/assets/css/mag5.css`: the names give light values on the page and
   navy values inside the navy parts. The certificate tiles stay navy because several of the marks are white.
 
+- Motion (owner, 16 Dec 2026): section reveals and headings tied to the scroll with GSAP, a small lift and a gold edge
+  on cards, soft light behind the page; text and product details unchanged, fast on phones, off for reduced motion.
+  The owner saw the home page first and then said "Add to other pages": all nine pages have `motion: on`. A heading
+  already in view when a page opens must stay as it is, never turn pale. The background light is steel blue, not gold (gold stays for the button, thin rules and badge). The
+  heading and lead at the top only slide, never fade: a fade made the page count as later on phones.
+
 ## Content rules
 
 - The source of truth for products and claims is `MAG5-Brochure_2026_V4.pdf` (in the owner's Downloads folder):

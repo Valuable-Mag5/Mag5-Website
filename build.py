@@ -75,11 +75,18 @@ def main() -> None:
 
     # a short mark that changes whenever the stylesheet or the script changes, so that a browser which has
     # the old ones stored fetches the new ones instead of showing new pages with old styling
-    mark = hashlib.md5()
-    for part in ("css/mag5.css", "js/mag5.js"):
-        with open(os.path.join(SRC, "assets", part), "rb") as f:
-            mark.update(f.read())
-    version = mark.hexdigest()[:8]
+    def mark_of(*parts: str) -> str:
+        mark = hashlib.md5()
+        for part in parts:
+            with open(os.path.join(SRC, "assets", part), "rb") as f:
+                mark.update(f.read())
+        return mark.hexdigest()[:8]
+
+    version = mark_of("css/mag5.css", "js/mag5.js")
+    # the scroll and hover motion: only on a page with "motion: on" in the comment at its top
+    motion = mark_of("css/motion.css", "js/motion.js")
+    motion_css = '\n<link rel="stylesheet" href="assets/css/motion.css?v=%s">' % motion
+    motion_js = '\n<script src="assets/js/motion.js?v=%s" defer></script>' % motion
 
     pages = sorted(n for n in os.listdir(os.path.join(SRC, "pages")) if n.endswith(".html"))
     for name in pages:
@@ -93,6 +100,8 @@ def main() -> None:
             "v": version,
             # a preview is not the real site: ask search engines to leave it out
             "robots": '\n<meta name="robots" content="noindex, nofollow">' if preview else "",
+            "motion-css": motion_css if meta.get("motion") == "on" else "",
+            "motion-js": motion_js if meta.get("motion") == "on" else "",
             "content": body,
         }
         for section in ("solutions", "about", "gallery", "contact"):

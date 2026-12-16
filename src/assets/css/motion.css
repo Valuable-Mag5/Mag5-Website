@@ -1,0 +1,97 @@
+/* MAG5 website: motion. Only on pages with "motion: on" in the comment at their top; read after mag5.css.
+   The parts that follow the scroll are in js/motion.js (GSAP). That script puts "motion-on" on the page once GSAP
+   has arrived. Until then, and if GSAP never arrives, the plain appear-on-scroll of mag5.css does the work.
+   Everything that moves is inside "prefers-reduced-motion: no-preference": a visitor who has asked for less
+   motion gets the still page, and GSAP is not fetched at all. */
+
+/* ---------- lines between the boxes ----------
+   In mag5.css these lines are the grey of the grid showing through 1px gaps. A box that has not appeared yet would
+   then be a grey slab, so here each box draws its own line. Finished, it looks the same. */
+.cards, .grid, .photo-cards, .stats { background: transparent; border-color: transparent; }
+.card, .cell, .photo-card, .stats li { box-shadow: 0 0 0 1px var(--line), 0 0 0 0 rgba(15, 32, 50, 0); }
+.cell, .photo-card, .deploy-item, .certs li { position: relative; }
+/* a word on its way in must never make the page scroll sideways */
+main > section { overflow-x: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- top of the page: the words arrive in steps, without waiting for any script ---------- */
+  /* the heading and the sentence under it only slide: they are the largest things on a phone's first screen, and a
+     fade would make the browser count the page as arriving later than it does */
+  @keyframes arrive { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes slide { from { transform: translateY(26px); } }
+  @keyframes draw { from { transform: scaleX(0); } }
+  .hero .eyebrow, .hero-actions, .facts li, .page-hero .crumbs, .page-hero .product-mark { animation: arrive .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .hero h1 > *, .hero-lead, .page-hero h1, .page-hero h1 + p { animation: slide .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .hero .eyebrow::before { transform-origin: 0 50%; animation: draw .7s cubic-bezier(.6, 0, .2, 1) .1s backwards; }
+  .hero h1 > :nth-child(1) { animation-delay: 0s; }
+  .hero h1 > :nth-child(2) { animation-delay: .07s; }
+  .hero h1 > :nth-child(3) { animation-delay: .14s; }
+  .page-hero h1 + p { animation-delay: .1s; }
+  .hero-lead { animation-delay: .22s; }
+  .hero-actions { animation-delay: .34s; }
+  .facts li { animation-delay: .42s; }
+  .facts li:nth-child(2) { animation-delay: .49s; }
+  .facts li:nth-child(3) { animation-delay: .56s; }
+  .facts li:nth-child(4) { animation-delay: .63s; }
+
+  /* each picture settles slowly while it is shown; it goes back to the start only after it has faded out */
+  .hero-slides { position: absolute; inset: 0; z-index: -2; }
+  .hero-slides .hero-bg:not(.hero-inset) { transform: scale(1.05); transition: opacity .7s ease, transform 0s linear .7s; }
+  .hero-slides .hero-bg.is-on:not(.hero-inset) { transform: none; transition: opacity .7s ease, transform 6s cubic-bezier(.2, .6, .3, 1); }
+
+  /* ---------- soft light behind the page ----------
+     One layer, fixed behind everything, with two wide pale lights that drift. The light bands let it through.
+     Only transform changes, so the graphics chip does the work and the page itself is never redrawn. */
+  .atmos { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; }
+  .atmos i, .hero::after, .page-hero::after, .cta::before { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+  .atmos i:nth-child(1) { width: 90vmax; height: 90vmax; left: -30vmax; top: -34vmax; background: radial-gradient(closest-side, rgba(26, 74, 120, .17), rgba(26, 74, 120, 0)); animation: drift-a 34s ease-in-out infinite alternate; }
+  .atmos i:nth-child(2) { width: 76vmax; height: 76vmax; right: -28vmax; bottom: -30vmax; background: radial-gradient(closest-side, rgba(74, 118, 148, .15), rgba(74, 118, 148, 0)); animation: drift-b 42s ease-in-out infinite alternate; }
+  @keyframes drift-a { to { transform: translate3d(34vmax, 26vmax, 0) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate3d(-30vmax, -22vmax, 0) scale(1.2); } }
+  .motion-on .band { background-color: transparent; }
+  .motion-on .band-2 { background-color: rgba(238, 241, 245, .62); }
+  .motion-on .on-paper { background-color: rgba(228, 234, 241, .62); }
+
+  /* the same light on the two navy parts, where it is a faint haze */
+  .cta { position: relative; isolation: isolate; overflow: hidden; }
+  .hero::after, .page-hero::after { z-index: -1; width: 70vmax; height: 70vmax; left: -24vmax; bottom: -42vmax; background: radial-gradient(closest-side, rgba(92, 142, 190, .26), rgba(92, 142, 190, 0)); animation: drift-c 22s ease-in-out infinite alternate; }
+  .cta::before { z-index: -1; width: 70vmax; height: 70vmax; right: -20vmax; top: -38vmax; background: radial-gradient(closest-side, rgba(92, 142, 190, .30), rgba(92, 142, 190, 0)); animation: drift-d 26s ease-in-out infinite alternate; }
+  @keyframes drift-c { to { transform: translate3d(38vmax, -10vmax, 0) scale(1.2); } }
+  @keyframes drift-d { to { transform: translate3d(-42vmax, 12vmax, 0) scale(1.15); } }
+
+  /* ---------- what js/motion.js moves ---------- */
+  .motion-on .rise { opacity: 1; transform: none; transition: none; }
+  .motion-on h2 .w { display: inline-block; }
+  .motion-on .eyebrow::before { transform: scaleX(var(--rule, 1)); transform-origin: 0 50%; }
+  .motion-on .pic, .motion-on .wide-photo { overflow: hidden; }
+  .motion-on .wide-photo figcaption { position: relative; background: var(--ink); }
+  /* the line over the four steps: pale first, then drawn from left to right; each marker comes when it is reached */
+  .motion-on .steps { position: relative; border-top-color: var(--line); }
+  .motion-on .steps::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--text); transform: scaleX(var(--drawn, 1)); transform-origin: 0 50%; }
+  .motion-on .steps li::after { scale: var(--dot, 1); }
+
+  /* on a touch screen the gold edge answers a tap */
+  .card:active::after { clip-path: inset(0); }
+}
+
+/* ---------- cards under the pointer: a small lift, and a thin gold edge drawn from the upper left corner ---------- */
+.card::after, .photo-card::after, .cell::after, .deploy-item::after, .certs li::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  border: 2px solid var(--accent); clip-path: inset(0 100% 100% 0);
+  transition: clip-path .5s cubic-bezier(.3, .7, .2, 1);
+}
+.certs li::after { inset: -3px 0 0; }
+.card:focus-visible::after { clip-path: inset(0); }
+@media (hover: hover) {
+  .card:hover::after, .photo-card:hover::after, .cell:hover::after, .deploy-item:hover::after, .certs li:hover::after { clip-path: inset(0); }
+  .card:hover .card-body, .certs li:hover { border-top-color: transparent; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover, .photo-card:hover, .cell:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line), 0 14px 30px rgba(15, 32, 50, .14); }
+  .deploy-item:hover { transform: translateY(-3px); }
+  .stats li:hover { box-shadow: 0 0 0 1px var(--line), 0 10px 22px rgba(15, 32, 50, .14); }
+  /* the picture leans a few pixels towards the pointer (--mx and --my come from js/motion.js) */
+  .card-pic img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover .card-pic img { transform: translate(var(--mx, 0), var(--my, 0)) scale(1.06); }
+}

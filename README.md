@@ -10,6 +10,8 @@ A static site: nine pages, one stylesheet, one script. No server program and no 
 | `src/pages/*.html` | The content of each page. The comment at the top holds the title and description |
 | `src/assets/css/mag5.css` | All styling |
 | `src/assets/js/mag5.js` | Menu, gallery, picture viewer, enquiry form |
+| `src/assets/css/motion.css`, `src/assets/js/motion.js` | Scroll and hover motion, only on pages marked `motion: on` |
+| `src/assets/js/vendor/` | GSAP 3.15.1 and its ScrollTrigger, as published on npm (free for commercial sites, gsap.com/standard-license) |
 | `build.py` | Puts the pages into the layout and writes `site/` |
 | `site/` | The built site. This folder is what goes on the web server. Never edit it by hand |
 
@@ -96,6 +98,13 @@ marks when MAG5 has those files.
 
 `src/pages-archive/` holds two pages written from the 2022 material (target retriever, training modes). They are
 not built.
+
+## Motion
+
+A page gets the scroll and hover motion when the comment at its top has the line `motion: on`. All
+nine pages have it; take the line out and that page is still again. GSAP is served from this site, and fetched after the page has loaded; a visitor who has asked for reduced
+motion, or who saves data, does not fetch it and sees the still page. If GSAP does not load, the plain
+appear-on-scroll of `mag5.js` stays. The class `settles` on a heading lets its second sentence move into place.
 
 ## Upload
 

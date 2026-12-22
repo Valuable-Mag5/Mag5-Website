@@ -2,6 +2,165 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "python3 build.py --preview",
-  "outputDirectory": "site"
+  "buildCommand": "python3 build.py",
+  "outputDirectory": "site",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mag5-website.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/achievements-of-anil-girkar-the-man-behind-conventional-shooting-ranges-in-india.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/anil-girkar.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/anil-girkars-approach-to-innovation-and-risk-taking-an-overview-of-his-past-accomplishments.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/anil-girkars-innovative-approach-unleashing-container-based-mobile-shooting.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/blogs.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/breaking-barriers-how-anil-girkar-brought-container-based-mobile-shooting-ranges-to-the-masses-in-india.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/clicker_page.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/education.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/features.html",
+      "destination": "/target-pro.html",
+      "permanent": true
+    },
+    {
+      "source": "/inside-mobile-indoor-shooting-ranges-a-closer-look-at-portable-firearms-training.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/mag_1700.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/mag_pod_5.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-shooting-ranges-advantages-and-applications-mobile-shooting-range.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/modular-gun-ranges-for-military-for-military-and-law-enforcement-training.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/modular-gun-ranges-the-future-of-shooting-facilities.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/portability-and-convenience-of-container-based-mobile-shooting.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/portable-shooting-range-trailers-taking-firearms-training-on-the-road.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/portable-shooting-ranges-for-maximizing-training-efficiency.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/products.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/schedule.html",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/shaping-the-future-of-military-training-anil-girkars-contribution-of-military-shooting-ranges-in-india.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/shootingmodes.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/soundproof-shooting-booths-enhancing-safety-and-comfort-in-indoor-shooting.html",
+      "destination": "/range-engineering.html",
+      "permanent": true
+    },
+    {
+      "source": "/specification.html",
+      "destination": "/range-engineering.html",
+      "permanent": true
+    },
+    {
+      "source": "/the-advantages-of-container-shooting-ranges-for-law-enforcement-and-military-training.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/the-role-of-military-shooting-ranges-building-combat-proficiency-and-tactical-skills.html",
+      "destination": "/containerised-range.html",
+      "permanent": true
+    },
+    {
+      "source": "/the-ultimate-shooting-experience-by-anil-girkar-exploring-the-benefits-of-a-soundproof-shooting-booth.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/who-is-anil-girkar-india-visionary-behind-the-portable-shooting-range.html",
+      "destination": "/about.html",
+      "permanent": true
+    }
+  ]
 }

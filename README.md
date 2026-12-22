@@ -44,12 +44,22 @@ The repository is https://github.com/Valuable-Mag5/Mag5-Website. On every push t
 that anyone with the link can open. Preview builds carry a "noindex" line so search engines leave them out. This
 does not touch mag5.in.
 
-## Preview on Vercel
+## The live site on Vercel
 
-The same repository is also imported into Vercel as the project `mag5-website` (https://mag5-website.vercel.app),
-which builds every push to `main` the same way. `vercel.json` holds the settings: `python3 build.py --preview`, the
-built `site/` folder published, nothing to install. It is a preview too, with the "noindex" line, and does not
-touch mag5.in. Vercel's free Hobby plan is for non-commercial use; the company's real site would need Pro.
+The real site is served by Vercel, project `mag5-website`, which builds every push to `main`. `vercel.json` holds
+the settings: `python3 build.py` (pictures from the site itself, no "noindex" line), the built `site/` folder
+published, nothing to install. On Vercel's own address, https://mag5-website.vercel.app, every answer carries
+"X-Robots-Tag: noindex", so search engines list only mag5.in. The project is on Vercel's free Hobby plan, by the
+owner's choice (22 Dec 2026), although Vercel's terms keep Hobby for non-commercial use and allow it to be removed
+without notice; Pro is about $20 a month.
+
+`vercel.json` also forwards (permanently) every address of the old site that the new one does not have: the blog
+and its 18 posts, `education.html`, `products.html`, three landing pages and the five old pages below. Posts about
+the founder go to About, posts and pages about ranges to Ranges, the soundproof booth post to Inside the range, the
+blog index to the home page. A new page with one of those names would never be reached: take its line out first.
+
+The one picture of the old site's `assets/img/` that a page still uses (`visit/...`, in the gallery) is kept in
+`src/assets/img/`, under the same path.
 
 ## Pictures
 
@@ -113,17 +123,19 @@ nine pages have it; take the line out and that page is still again. GSAP is serv
 motion, or who saves data, does not fetch it and sees the still page. If GSAP does not load, the plain
 appear-on-scroll of `mag5.js` stays. The class `settles` on a heading lets its second sentence move into place.
 
-## Upload
+## Domain
 
-Upload the contents of `site/` into the web root, over the present site. The present `assets/img/` folder must stay.
-The new stylesheet and script have their own names (`mag5.css`, `mag5.js`) and do not replace the old ones.
+mag5.in's DNS is at Google's name servers (`ns-cloud-c*.googledomains.com`); its email is Google Workspace (the MX
+records and the SPF and DMARC lines). Only the website records point to Vercel: `mag5.in` (A) and `www` (CNAME),
+with the values Vercel's Domains page gives. Never change the name servers or the mail records.
 
-These old addresses are kept alive as redirects: `features.html`, `specification.html`, `shootingmodes.html`,
-`schedule.html`, `anil-girkar.html`. The old `blogs.html`, the blog posts and `education.html` are not replaced.
+The old server (82.180.152.235) is still where `python build.py` output was meant to be uploaded; with the domain at
+Vercel it is no longer used. `build.py` writes the five old addresses below as small forwarding pages as well, for
+the GitHub preview: `features.html`, `specification.html`, `shootingmodes.html`, `schedule.html`, `anil-girkar.html`.
 
 ## Not done yet
 
-- Blog pages keep the old design.
+- The blog is not carried over: its addresses forward to the new pages, and the footer has no Blog link.
 - The Google Tag Manager code of the present site is not in the new pages.
 
 ## Enquiry form

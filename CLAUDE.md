@@ -91,8 +91,8 @@ Target Pro. Read `README.md` for folders, build and upload.
   page says MAG5 builds them and "Made in India", and the home page answer "What does MAG5 make?" lists them. The
   pictures are still the other maker's: the owner was told so and asked for MAG5's own photographs to replace
   them, and whether the maker has agreed to their use. The owner then said to put the page on the public
-  preview link (15 Dec 2026), and it was pushed with these pictures. That go-ahead was for the preview only: ask
-  again before uploading them to mag5.in. At first nothing was retouched; the owner then said "remove any chinese letter or
+  preview link (15 Dec 2026), and it was pushed with these pictures. That go-ahead was for the preview only; asked again
+  before going live, the owner answered "Yes, use them live" (22 Dec 2026). At first nothing was retouched; the owner then said "remove any chinese letter or
   wording make sure" (15 Dec 2026), so: the range photograph is cut to leave out the carrier with the maker's label
   at the right edge, the number plate and the stickers along the top, and the stripe of the two near carriers is
   smeared plain; the screens and printed slip of the control case are blurred; in the pop-up video the yellow
@@ -152,5 +152,9 @@ Target Pro. Read `README.md` for folders, build and upload.
   mailbox chosen in the owner's Web3Forms account, which is also where that mailbox and the allowed website are
   changed. If the key is taken out, the form opens the visitor's mail program instead. The live site's own form
   goes through a server program not seen.
-- Blog pages and Google Tag Manager of the live site are not carried over.
-- Nothing has been uploaded. Upload only when the owner asks.
+- Going live (owner, 22 Dec 2026): the site is served by Vercel (project `mag5-website`, `vercel.json`) and mag5.in is
+  to point there; README "The live site on Vercel" and "Domain" say how. The owner chose Vercel's free Hobby plan
+  after being told Vercel's terms keep it for non-commercial use. The old blog, `education.html` and `products.html`
+  are not carried over: the owner chose to forward their addresses to the new pages, and the footer's Blog link is
+  gone. Google Tag Manager of the old site is not carried over. Change only the website DNS records, never the name
+  servers or the Google Workspace mail records.

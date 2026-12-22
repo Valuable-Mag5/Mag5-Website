@@ -490,6 +490,7 @@ address { font-style: normal; }
 .jump a { flex: none; padding: 16px 16px; text-decoration: none; font: 500 .96rem/1 var(--body); color: var(--muted); border-bottom: 2px solid transparent; }
 .jump a:hover { color: var(--text); border-bottom-color: var(--accent); }
 section[id] { scroll-margin-top: 110px; }
+.card[id] { scroll-margin-top: 170px; }   /* the 50 m and 100 m cards: clear of the header, also after the card has risen 30px into place */
 
 /* photograph with a caption under it */
 .wide-photo { margin: 0; border: 1px solid var(--line); background: var(--ink); }

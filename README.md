@@ -44,6 +44,13 @@ The repository is https://github.com/Valuable-Mag5/Mag5-Website. On every push t
 that anyone with the link can open. Preview builds carry a "noindex" line so search engines leave them out. This
 does not touch mag5.in.
 
+## Preview on Vercel
+
+The same repository is also imported into Vercel as the project `mag5-website` (https://mag5-website.vercel.app),
+which builds every push to `main` the same way. `vercel.json` holds the settings: `python3 build.py --preview`, the
+built `site/` folder published, nothing to install. It is a preview too, with the "noindex" line, and does not
+touch mag5.in. Vercel's free Hobby plan is for non-commercial use; the company's real site would need Pro.
+
 ## Pictures
 
 The site uses the pictures that are already on mag5.in under `assets/img/`. A picture is written in a page as
